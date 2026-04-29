@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>StatEtude - INF 232</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        <footer style="text-align: center; padding: 20px; margin-top: 40px; border-top: 1px solid #333; color: #888;">
+    <p>Développé par [DONFACK ADOLICE TAFLORE] - Matricule : [24G2676]</p>
+</footer>
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+                url('/static/bg_accueil.jpg') center/cover no-repeat fixed;
+}
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 48px;
+            color: #00b4d8;
+            text-shadow: 0 0 20px #00b4d8;
+            letter-spacing: 3px;
+        }
+        .header p {
+            color: #aaa;
+            font-size: 16px;
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+        .badge {
+            display: inline-block;
+            background: #f72585;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+        .container {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 550px;
+        }
+        .container h2 {
+            color: #00b4d8;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 22px;
+        }
+        label {
+            color: #ccc;
+            font-size: 14px;
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 6px;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(0,180,216,0.3);
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: #00b4d8;
+            box-shadow: 0 0 10px rgba(0,180,216,0.3);
+        }
+        select option {
+            background: #1e1e2e;
+            color: white;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,180,216,0.4);
+        }
+        .message {
+            text-align: center;
+            margin-top: 20px;
+            color: #4ade80;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 10px;
+            background: rgba(74,222,128,0.1);
+            border-radius: 8px;
+        }
+        .nav {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .nav a:hover {
+            background: #00b4d8;
+            border-color: #00b4d8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- En-tête -->
+    <div class="header">
+        <h1>StatEtude</h1>
+        <p>Application de collecte et d'analyse de données académiques</p>
+        <span class="badge">INF 232 — Statistiques</span>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="container">
+        <h2>Saisie des données</h2>
+
+        <form method="POST">
+            <label>Nom complet</label>
+            <input type="text" name="nom" placeholder="Ex: Jean Dupont" required>
+
+            <label>Âge</label>
+            <input type="number" name="age" placeholder="Ex: 20" required>
+
+            <label>Filière</label>
+            <select name="filiere" required>
+                <option value="">-- Choisir votre filière --</option>
+                <option value="Informatique">Informatique</option>
+                <option value="Gestion">Gestion</option>
+                <option value="genie logiciel">genie logiciel</option>
+                <option value="data science">data science</option>
+                <option value="Mathématiques">Mathématiques</option>
+                <option value="Physique">Physique</option>
+                <option value="Autre">Autre</option>
+            </select>
+
+            <label> Heures de travail par semaine</label>
+            <input type="number" name="heures_travail"
+                   placeholder="Ex: 15" step="0.5" required>
+
+            <label> Moyenne générale (sur 20)</label>
+            <input type="number" name="moyenne"
+                   placeholder="Ex: 14.5" step="0.01" min="0" max="20" required>
+
+            <button type="submit">Envoyer mes données</button>
+        </form>
+
+        {% if message %}
+        <div class="message">{{ message }}</div>
+        {% endif %}
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+        <a href="/donnees">Voir les données</a>
+        <a href="/analyse">Analyse</a>
+        <a href="/menu_graphiques">Graphiques</a>
+    </div>
+
+</body>
+</html>

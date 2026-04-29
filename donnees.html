@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Données - StatEtude</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        <footer style="text-align: center; padding: 20px; margin-top: 40px; border-top: 1px solid #333; color: #888;">
+    <p>Développé par [DONFACK ADOLICE TAFLORE] - Matricule : [24G2676]</p>
+</footer>
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+            url('/static/bg_data.jpg') center/cover no-repeat fixed;
+            padding: 40px 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 38px;
+            color: #00b4d8;
+            text-shadow: 0 0 20px #00b4d8;
+            letter-spacing: 3px;
+        }
+        .header p {
+            color: #aaa;
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+        .badge {
+            display: inline-block;
+            background: #f72585;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+        }
+        .total {
+            color: #00b4d8;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        thead th {
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+            color: white;
+            padding: 14px;
+            text-align: center;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        tbody tr {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: background 0.2s;
+        }
+        tbody tr:hover {
+            background: rgba(0,180,216,0.1);
+        }
+        tbody td {
+            color: #ddd;
+            padding: 12px 14px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .vide {
+            text-align: center;
+            color: #aaa;
+            font-size: 18px;
+            padding: 50px;
+        }
+        .nav {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .nav a:hover {
+            background: #00b4d8;
+            border-color: #00b4d8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Données enregistrées</h1>
+        <p>Liste de tous les étudiants ayant soumis leurs données</p>
+        <span class="badge">INF 232 — Statistiques</span>
+    </div>
+
+    <div class="container">
+        {% if total == 0 %}
+            <div class="vide">
+                 Aucune donnée enregistrée pour le moment.<br>
+                <a href="/" style="color:#00b4d8;">← Retour au formulaire</a>
+            </div>
+        {% else %}
+            <div class="total">
+                Total : <strong style="color:white;">{{ total }} étudiant(s)</strong>
+            </div>
+            <table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Âge</th>
+            <th>Filière</th>
+            <th>Heures/sem</th>
+            <th>Moyenne</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for etudiant in etudiants %}
+        <tr>
+            <td>{{ etudiant.id }}</td>
+            <td>{{ etudiant.nom }}</td>
+            <td>{{ etudiant.age }}</td>
+            <td>{{ etudiant.filiere }}</td>
+            <td>{{ etudiant.heures_travail }}</td>
+            <td>{{ etudiant.moyenne }}</td>
+            <td>
+                <a href="/supprimer/{{ etudiant.id }}"
+                   onclick="return confirm('Supprimer cet étudiant ?')"
+                   style="color:#f72585; text-decoration:none; font-weight:bold;">
+                   🗑️ Supprimer
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+        {% endif %}
+    </div>
+
+    <div class="nav">
+        <a href="/">Accueil</a>
+        <a href="/analyse">Analyse</a>
+        <a href="/menu_graphiques">Graphiques</a>
+    </div>
+
+</body>
+</html>

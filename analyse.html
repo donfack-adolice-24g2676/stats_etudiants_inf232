@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Analyse - StatEtude</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        <footer style="text-align: center; padding: 20px; margin-top: 40px; border-top: 1px solid #333; color: #888;">
+    <p>Développé par [DONFACK ADOLICE TAFLORE] - Matricule : [24G2676]</p>
+</footer>
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            padding: 40px 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 38px;
+            color: #00b4d8;
+            text-shadow: 0 0 20px #00b4d8;
+            letter-spacing: 3px;
+        }
+        .header p {
+            color: #aaa;
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+        .badge {
+            display: inline-block;
+            background: #f72585;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+        .section {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+        .section h2 {
+            color: #00b4d8;
+            font-size: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(0,180,216,0.3);
+            padding-bottom: 10px;
+        }
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        .card {
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            width: 150px;
+            flex-shrink: 0;
+        }
+        .card h3 {
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        thead th {
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+        }
+        tbody tr {
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        tbody tr:hover {
+            background: rgba(0,180,216,0.1);
+        }
+        tbody td {
+            color: #ddd;
+            padding: 10px 12px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .equation-box {
+            background: linear-gradient(135deg, #1e1e2e, #2d2d3f);
+            border-left: 5px solid #00b4d8;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+        }
+        .equation-box h3 {
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .equation-box p {
+            color: #00b4d8;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .r2-box {
+            background: linear-gradient(135deg, #1e1e2e, #2d2d3f);
+            border-left: 5px solid #f72585;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+        }
+        .r2-box h3 {
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .r2-box p {
+            color: #f72585;
+            font-size: 26px;
+            font-weight: bold;
+        }
+        .interpretation {
+            background: rgba(0,180,216,0.08);
+            border: 1px solid rgba(0,180,216,0.2);
+            border-radius: 10px;
+            padding: 20px;
+            color: #ccc;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        .interpretation p {
+            margin-bottom: 12px;
+        }
+        .interpretation p:last-child {
+            margin-bottom: 0;
+        }
+        .vide {
+            text-align: center;
+            color: #aaa;
+            font-size: 18px;
+            padding: 50px;
+        }
+        .nav {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .nav a:hover {
+            background: #00b4d8;
+            border-color: #00b4d8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Analyse descriptive</h1>
+        <p>Statistiques, régression et interprétation</p>
+        <span class="badge">INF 232 — Statistiques</span>
+    </div>
+
+    <div class="container">
+
+        {% if vide %}
+        <div class="section">
+            <div class="vide">
+                Aucune donnée disponible.<br><br>
+                <a href="/" style="color:#00b4d8;">← Retour au formulaire</a>
+            </div>
+        </div>
+        {% else %}
+
+        <!-- Statistiques principales -->
+        <div class="section">
+            <h2>Statistiques principales</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>MOYENNE</h3>
+                    <p>{{ stats_resume.moyenne }}</p>
+                </div>
+                <div class="card">
+                    <h3>ÉCART TYPE</h3>
+                    <p>{{ stats_resume.ecart_type }}</p>
+                </div>
+                <div class="card">
+                    <h3>VARIANCE</h3>
+                    <p>{{ stats_resume.variance }}</p>
+                </div>
+                <div class="card">
+                    <h3>NOTE MIN</h3>
+                    <p>{{ stats_resume.note_min }}</p>
+                </div>
+                <div class="card">
+                    <h3>NOTE MAX</h3>
+                    <p>{{ stats_resume.note_max }}</p>
+                </div>
+                <div class="card">
+                    <h3>MOY. HEURES</h3>
+                    <p>{{ stats_resume.moyenne_heures }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tableau descriptif -->
+        <div class="section">
+            <h2>Tableau descriptif complet</h2>
+            {{ stats | safe }}
+        </div>
+
+        <!-- Régression -->
+        <div class="section">
+            <h2>Droite de régression linéaire</h2>
+
+            <div class="equation-box">
+                <h3>ÉQUATION DE LA DROITE</h3>
+                <p>{{ equation }}</p>
+            </div>
+
+            <div class="r2-box">
+                <h3>COEFFICIENT DE DÉTERMINATION</h3>
+                <p>R² = {{ r2 }}</p>
+            </div>
+
+            <!-- Interprétation -->
+            <div class="interpretation">
+                <p><strong style="color:#00b4d8;">Interprétation de la droite :</strong><br>
+                {{ interpretation_reg }}</p>
+                <p><strong style="color:#f72585;">Interprétation du R² :</strong><br>
+                {{ interpretation_r2 }}</p>
+                <p><strong style="color:#4ade80;">Conclusion générale :</strong><br>
+                La moyenne générale des étudiants est de 
+                <strong style="color:white;">{{ stats_resume.moyenne }}/20</strong> 
+                avec un écart type de 
+                <strong style="color:white;">{{ stats_resume.ecart_type }}</strong>, 
+                ce qui signifie que les notes sont 
+                {% if stats_resume.ecart_type < 2 %}
+                    très regroupées autour de la moyenne.
+                {% elif stats_resume.ecart_type < 4 %}
+                    modérément dispersées.
+                {% else %}
+                    très dispersées, indiquant de grandes différences entre les étudiants.
+                {% endif %}
+                </p>
+            </div>
+        </div>
+
+        {% endif %}
+    </div>
+
+    <div class="nav">
+        <a href="/">Accueil</a>
+        <a href="/donnees">Données</a>
+        <a href="/menu_graphiques">Graphiques</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Graphiques - StatEtude</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        <footer style="text-align: center; padding: 20px; margin-top: 40px; border-top: 1px solid #333; color: #888;">
+    <p>Développé par [DONFACK ADOLICE TAFLORE] - Matricule : [24G2676]</p>
+</footer>
+s
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            padding: 40px 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 38px;
+            color: #00b4d8;
+            text-shadow: 0 0 20px #00b4d8;
+            letter-spacing: 3px;
+        }
+        .header p {
+            color: #aaa;
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+        .badge {
+            display: inline-block;
+            background: #f72585;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+        .graphique-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .graphique-card h2 {
+            color: #00b4d8;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        .graphique-card p {
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .graphique-card img {
+            width: 100%;
+            max-width: 700px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .vide {
+            text-align: center;
+            color: #aaa;
+            font-size: 18px;
+            padding: 50px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+        }
+        .nav {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .nav a:hover {
+            background: #00b4d8;
+            border-color: #00b4d8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Graphiques</h1>
+        <p>Visualisation complète des données</p>
+        <span class="badge">INF 232 — Statistiques</span>
+    </div>
+
+    <div class="container">
+
+        {% if vide %}
+        <div class="vide">
+            Aucune donnée disponible pour générer les graphiques.<br><br>
+            <a href="/" style="color:#00b4d8;">← Retour au formulaire</a>
+        </div>
+        {% else %}
+
+        <!-- Graphique 1 -->
+        <div class="graphique-card">
+            <h2> Histogramme des moyennes</h2>
+            <p>Répartition de la distribution des notes des étudiants</p>
+           <img src="/static/histogramme.png?v={{ timestamp }}" alt="Histogramme">
+        </div>
+
+        <!-- Graphique 2 -->
+        <div class="graphique-card">
+            <h2>Nuage de points</h2>
+            <p>Relation entre les heures de travail et la moyenne obtenue</p>
+            <img src="/static/nuage_points.png?v={{ timestamp }}" alt="Nuage de points">
+        </div>
+
+        <!-- Graphique 3 -->
+        <div class="graphique-card">
+            <h2> Droite de régression</h2>
+            <p>Modélisation linéaire de la relation heures de travail / moyenne</p>
+            <img src="/static/regression.png?v={{ timestamp }}" alt="Régression">
+        </div>
+
+        <!-- Graphique 4 -->
+        <div class="graphique-card">
+            <h2>Camembert des filières</h2>
+            <p>Répartition proportionnelle des étudiants par filière</p>
+            <img src="/static/camembert.png?v={{ timestamp }}" alt="Camembert">
+        </div>
+
+        <!-- Graphique 5 -->
+        <div class="graphique-card">
+            <h2>Diagramme en barres</h2>
+            <p>Nombre d'étudiants enregistrés par filière</p>
+            <img src="/static/barres.png?v={{ timestamp }}"alt="Barres">
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="nav">
+        <a href="/">Accueil</a>
+        <a href="/donnees">Données</a>
+        <a href="/analyse">Analyse</a>
+        <a href="/menu_graphiques">Menu graphiques</a>
+    </div>
+
+</body>
+</html>

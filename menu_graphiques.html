@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Graphiques - StatEtude</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        <footer style="text-align: center; padding: 20px; margin-top: 40px; border-top: 1px solid #333; color: #888;">
+    <p>Développé par [DONFACK ADOLICE TAFLORE] - Matricule : [24G2676]</p>
+</footer>
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            padding: 40px 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .header h1 {
+            font-size: 38px;
+            color: #00b4d8;
+            text-shadow: 0 0 20px #00b4d8;
+            letter-spacing: 3px;
+        }
+        .header p {
+            color: #aaa;
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+        .badge {
+            display: inline-block;
+            background: #f72585;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        .grille {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            max-width: 900px;
+            margin: auto;
+        }
+        .carte {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px 20px;
+            width: 220px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .carte:hover {
+            transform: translateY(-8px);
+            border-color: #00b4d8;
+            box-shadow: 0 15px 40px rgba(0,180,216,0.3);
+            background: rgba(0,180,216,0.1);
+        }
+        .carte .icone {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .carte h3 {
+            color: #00b4d8;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .carte p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Popup pour afficher le graphique */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .popup.actif {
+            display: flex;
+        }
+        .popup img {
+            max-width: 80%;
+            max-height: 70vh;
+            border-radius: 15px;
+            border: 2px solid #00b4d8;
+            box-shadow: 0 0 40px rgba(0,180,216,0.4);
+        }
+        .popup h2 {
+            color: #00b4d8;
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .fermer {
+            margin-top: 20px;
+            background: #f72585;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .fermer:hover {
+            background: #c91a6d;
+            transform: scale(1.05);
+        }
+        .nav {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .nav a:hover {
+            background: #00b4d8;
+            border-color: #00b4d8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1> Menu des graphiques</h1>
+        <p>Cliquez sur une carte pour afficher le graphique</p>
+        <span class="badge">INF 232 — Statistiques</span>
+    </div>
+
+    <!-- Grille des cartes -->
+    <div class="grille">
+
+        <a class="carte" onclick="afficher('histogramme', 'Histogramme des moyennes')">
+            <span class="icone"></span>
+            <h3>Histogramme</h3>
+            <p>Distribution des moyennes des étudiants</p>
+        </a>
+
+        <a class="carte" onclick="afficher('nuage_points', 'Nuage de points')">
+            <span class="icone"></span>
+            <h3>Nuage de points</h3>
+            <p>Heures de travail vs Moyenne générale</p>
+        </a>
+
+        <a class="carte" onclick="afficher('regression', 'Droite de régression')">
+            <span class="icone"></span>
+            <h3>Régression</h3>
+            <p>Modélisation linéaire des données</p>
+        </a>
+
+        <a class="carte" onclick="afficher('camembert', 'Répartition par filière')">
+            <span class="icone"></span>
+            <h3>Camembert</h3>
+            <p>Proportion des étudiants par filière</p>
+        </a>
+
+        <a class="carte" onclick="afficher('barres', 'Nombre d\'étudiants par filière')">
+            <span class="icone"></span>
+            <h3>Barres</h3>
+            <p>Nombre d'étudiants par filière</p>
+        </a>
+
+    </div>
+
+    <!-- Popup -->
+    <div class="popup" id="popup">
+        <h2 id="popup-titre"></h2>
+        <img id="popup-img" src="" alt="Graphique">
+        <button class="fermer" onclick="fermer()">✖ Fermer</button>
+    </div>
+
+    <div class="nav">
+        <a href="/">Accueil</a>
+        <a href="/donnees"> Données</a>
+        <a href="/analyse">Analyse</a>
+        <a href="/graphiques"> Tous les graphiques</a>
+    </div>
+
+    <script>
+        function afficher(nom, titre) {
+            document.getElementById('popup-img').src = '/static/' + nom + '.png';
+            document.getElementById('popup-titre').textContent = titre;
+            document.getElementById('popup').classList.add('actif');
+        }
+
+        function fermer() {
+            document.getElementById('popup').classList.remove('actif');
+        }
+
+        // Fermer en cliquant en dehors
+        document.getElementById('popup').addEventListener('click', function(e) {
+            if (e.target === this) fermer();
+        });
+    </script>
+
+</body>
+</html>
